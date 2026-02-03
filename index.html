@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proposal Page</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            font-family: 'Arial', sans-serif;
+            background-color: #ffeef2;
+            overflow: hidden;
+        }
+        .container { text-align: center; }
+        .buttons { margin-top: 30px; position: relative; height: 100px; width: 300px; }
+        button {
+            padding: 15px 30px;
+            font-size: 1.2rem;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        #yesBtn { background-color: #ff4d6d; color: white; }
+        #noBtn {
+            background-color: #ffffff;
+            color: #333;
+            position: absolute;
+            left: 170px;
+        }
+        #message { display: none; font-size: 3rem; text-align: center; }
+        .shy-text { font-size: 0.9rem; color: #888; margin-top: 10px; display: none; }
+    </style>
+</head>
+<body>
+
+    <div id="proposal-box" class="container">
+        <h1>Will you be my Valentine?</h1>
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">Yes</button>
+            <button id="noBtn" onmouseover="moveNo()">No</button>
+        </div>
+        <p id="shyComment" class="shy-text">"No" seems a bit shy :)</p>
+    </div>
+
+    <div id="message">YAY! 🎉💖</div>
+
+    <script>
+        function moveNo() {
+            const noBtn = document.getElementById('noBtn');
+            const shyText = document.getElementById('shyComment');
+            
+            // Generate random positions within the window
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+            
+            noBtn.style.position = 'fixed';
+            noBtn.style.left = `${x}px`;
+            noBtn.style.top = `${y}px`;
+            
+            // Show the "shy" text seen in the video
+            shyText.style.display = 'block';
+        }
+
+        function celebrate() {
+            document.getElementById('proposal-box').style.display = 'none';
+            document.getElementById('message').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
